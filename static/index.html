@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AskShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7fb;--paper:#fff;--ink:#17172b;--muted:#6b6b84;--line:#e7e7f0;--accent:#5b4be1;--soft:#eeecfd;--shadow:0 8px 30px #1b164014;color-scheme:light}
+:root[data-theme=dark]{--bg:#0d0d14;--paper:#16161f;--ink:#ececf6;--muted:#9a9ab4;--line:#29293a;--accent:#8b7cff;--soft:#222040;--shadow:0 8px 30px #0006;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;padding-left:260px}
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+i{display:contents}
+button{font:inherit;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:inherit;border-radius:10px;padding:8px 12px;cursor:pointer;transition:.15s}
+button:hover:enabled{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+aside{position:fixed;inset:0 auto 0 0;width:260px;background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:20px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,#5b4be1,#c04fd6)}
+.label{font-size:.75rem;font-weight:700;color:var(--muted);margin-top:12px}
+#recent{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+#recent button{border:0;background:none;font-weight:400;text-align:left;flex:none}
+#recent span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:.78rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+main{max-width:820px;margin:auto;padding:32px 20px 150px}
+#empty{padding-top:9vh;text-align:center}#empty .logo{width:56px;height:56px;border-radius:16px;margin:0 auto 16px}
+#empty .logo svg{width:28px;height:28px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:0;letter-spacing:-.03em;line-height:1.2}#empty p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:28px}
+.cards button{text-align:left;padding:18px;border-radius:16px;align-items:flex-start;gap:14px}
+.cards button:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.cards svg{color:var(--accent)}.cards small{display:block;font-weight:400;color:var(--muted)}
+.q{margin:28px 0 14px auto;width:fit-content;max-width:80%;background:var(--soft);padding:10px 16px;border-radius:18px 18px 4px 18px;overflow-wrap:anywhere}
+article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);scroll-margin:70px 0 120px}
+article p{margin:0 0 12px}
+.big{font-size:2.8rem;font-weight:800;color:var(--accent);line-height:1.2;letter-spacing:-.03em}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-size:.75rem;text-align:left}td,th{padding:9px 10px;border-bottom:1px solid var(--line)}
+.num{text-align:right}
+.bar{height:8px;border-radius:8px;background:linear-gradient(90deg,#5b4be1,#c04fd6);min-width:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.78rem}
+.tools span:last-child{margin-left:auto}
+pre{white-space:pre-wrap;background:var(--soft);padding:14px;border-radius:12px;font-size:.8rem}
+.dots{color:var(--muted);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{position:fixed;bottom:0;left:260px;right:0;padding:24px 20px 18px;background:linear-gradient(transparent,var(--bg) 40%)}
+form{max-width:780px;margin:auto;display:flex;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow)}
+form:focus-within{border-color:var(--accent)}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font:inherit;padding:8px 12px}
+#go{background:var(--accent);border-color:var(--accent);color:#fff!important;border-radius:12px;padding:11px}
+@media(max-width:760px){body{padding-left:0}aside{position:sticky;top:0;bottom:auto;width:auto;z-index:2;flex-direction:row;align-items:center;padding:10px 12px;border:0;border-bottom:1px solid var(--line)}
+.brand{margin-right:auto}.label,#recent,.status,aside button span{display:none}footer{left:0}}
+</style></head><body>
+<aside><div class="brand"><span class="logo"><i data-i="spark"></i></span>AskShop</div>
+<button id="reset" type="button" aria-label="New chat"><i data-i="plus"></i><span>New chat</span></button>
+<div class="label">Recent questions</div><div id="recent"></div>
+<div class="status"><i data-i="db"></i>Sample data, last 180 days</div>
+<button id="theme" type="button" aria-label="Switch theme"><i data-i="moon"></i><span>Switch theme</span></button></aside>
+<main><section id="empty"><div class="logo"><i data-i="spark"></i></div><h1>What do you want to know?</h1><p>Ask about your sales in plain English.</p>
+<div class="cards"><button data-q="Top 5 products by revenue last month"><i data-i="trophy"></i><span>Top products<small>Best sellers last month</small></span></button><button data-q="Which category earns the most?"><i data-i="layers"></i><span>Category leader<small>Where the money comes from</small></span></button><button data-q="Monthly revenue trend"><i data-i="trend"></i><span>Revenue trend<small>Month by month</small></span></button><button data-q="How many units did we sell last month?"><i data-i="box"></i><span>Units sold<small>Last month’s volume</small></span></button></div></section>
+<div id="out" aria-live="polite"></div></main>
+<footer><form><input id="q" aria-label="Your question" autocomplete="off" required minlength="3" maxlength="300" placeholder="Ask anything about your sales…"><button id="go" aria-label="Send"><i data-i="send"></i></button></form></footer>
+<script>
+const $=s=>document.querySelector(s);
+const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent&&parent.append(e);return e};
+const nice=s=>(s=String(s).replace(/_/g," ")).charAt(0).toUpperCase()+s.slice(1);
+const fmt=v=>typeof v==="number"?v.toLocaleString("en-PH",{maximumFractionDigits:2}):v??"—";
+let past=[],busy=false;
+const PATHS={spark:"M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",plus:"M12 5v14M5 12h14",moon:"M21 13A9 9 0 1111 3a7 7 0 0010 10z",send:"M12 19V5M6 11l6-6 6 6",
+db:"M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",trophy:"M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v4M8 21h8",
+layers:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",trend:"M3 17l6-6 4 4 8-8M15 7h6v6",box:"M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
+code:"M8 7l-5 5 5 5M16 7l5 5-5 5",copy:"M9 9h11v11H9zM5 15H4V4h11v1",down:"M12 4v11M7 11l5 5 5-5M5 20h14",chat:"M4 5h16v11H9l-5 4z",retry:"M4 12a8 8 0 108-8H6M9 1L6 4l3 3"};
+const icon=n=>{const t=document.createElement("template");t.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS[n]+'"/></svg>';return t.content.firstChild};
+document.querySelectorAll("i[data-i]").forEach(i=>i.replaceWith(icon(i.dataset.i)));
+function btn(parent,name,label){const b=el("button",null,parent);b.type="button";b.append(icon(name));el("span",label,b);return b}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}
+let saved;try{saved=localStorage.getItem("theme")}catch(e){}
+setTheme(saved||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+function lineChart(box,rows,n){
+  const NS="http://www.w3.org/2000/svg",max=Math.max(...rows.map(r=>r[n]),1);
+  const add=(tag,a,p,text)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;p.append(e);return e};
+  const s=add("svg",{viewBox:"0 0 600 200",width:"100%",role:"img","aria-label":"Line chart of the values in the table below"},box);
+  const x=i=>10+i*580/(rows.length-1),y=v=>175-v/max*150;
+  const pts=rows.map((r,i)=>x(i)+","+y(r[n])).join(" ");
+  add("polygon",{points:"10,175 "+pts+" 590,175",fill:"var(--soft)"},s);
+  add("polyline",{points:pts,fill:"none",stroke:"var(--accent)","stroke-width":3},s);
+  rows.forEach((r,i)=>add("title",{},add("circle",{cx:x(i),cy:y(r[n]),r:5,fill:"var(--accent)"},s),r[0]+": "+fmt(r[n])));
+  const label=(text,at,py,anchor)=>add("text",{x:at,y:py,fill:"currentColor","font-size":12,"text-anchor":anchor},s,text);
+  label(rows[0][0],10,195,"start");label(rows[rows.length-1][0],590,195,"end");label("Highest: "+fmt(max),10,14,"start");
+}
+function csv(d){
+  const cell=v=>{let s=String(v??"");if(typeof v==="string"&&/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+  const a=el("a");a.href=URL.createObjectURL(new Blob([[d.columns,...d.rows].map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv"}));
+  a.download="askshop.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function render(box,r,seconds){
+  box.textContent="";el("p",r.answer,box);
+  const d=r.data,n=d?d.columns.length-1:0;
+  if(d&&d.rows.length===1&&n===0){el("div",fmt(d.rows[0][0]),box,"big");el("p",nice(d.columns[0]),box)}
+  else if(d&&d.rows.length){
+    const chart=n>0&&d.rows.length>1&&d.rows.every(x=>typeof x[n]==="number"&&x[n]>=0);
+    const trend=chart&&d.rows.length>2&&d.rows.every((x,i)=>/^\d{4}-\d{2}(-\d{2})?$/.test(x[0])&&(!i||x[0]>d.rows[i-1][0]));
+    if(trend)lineChart(box,d.rows,n);
+    const bars=chart&&!trend,max=bars?Math.max(...d.rows.map(x=>x[n]),1):1;
+    const t=el("table",null,el("div",null,box,"scroll")),h=el("tr",null,t);
+    const num=i=>d.rows.every(x=>typeof x[i]==="number")?"num":"";
+    d.columns.forEach((c,i)=>el("th",nice(c),h,num(i)));if(bars)el("th","",h).style.width="35%";
+    d.rows.forEach(row=>{const tr=el("tr",null,t);row.forEach((v,i)=>el("td",fmt(v),tr,num(i)));
+      if(bars)el("div",null,el("td",null,tr),"bar").style.width=row[n]/max*100+"%"});
+  }else if(d)el("p","No matching records. Try a different date range.",box);
+  if(d&&d.truncated)el("p","Showing the first 50 rows.",box);
+  const tools=el("div",null,box,"tools");
+  if(r.sql){
+    const pre=el("pre",r.sql);pre.hidden=true;
+    const show=btn(tools,"code","Show SQL");show.onclick=()=>{pre.hidden=!pre.hidden;show.lastChild.textContent=pre.hidden?"Show SQL":"Hide SQL"};
+    const copy=btn(tools,"copy","Copy SQL");copy.onclick=()=>navigator.clipboard.writeText(r.sql).then(()=>copy.lastChild.textContent="Copied",()=>copy.lastChild.textContent="Copy failed");
+    if(d&&d.rows.length)btn(tools,"down","Download CSV").onclick=()=>csv(d);
+    box.append(pre);
+  }
+  el("span","Answered in "+seconds+"s",tools);
+}
+function lock(on){busy=on;$("#go").disabled=$("#reset").disabled=on;}
+async function ask(question,box){
+  if(busy||question.length<3)return;lock(true);$("#empty").hidden=true;
+  if(!box){const mine=el("div",question,$("#out"),"q");box=el("article",null,$("#out"));$("#q").value="";
+    const item=btn(null,"chat",question);item.title=question;item.onclick=()=>mine.scrollIntoView();$("#recent").prepend(item)}
+  box.textContent="";el("div","Checking the sales records…",box,"dots");box.scrollIntoView({block:"nearest"});
+  const start=performance.now();
+  try{
+    const res=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,history:past})});
+    const body=await res.json();
+    if(!res.ok)throw new Error(typeof body.detail==="string"?body.detail:"Type a question of 3 to 300 characters.");
+    render(box,body,((performance.now()-start)/1000).toFixed(1));
+    past=[...past,{question,answer:body.answer.slice(0,1500),sql:(body.sql||"").slice(0,2000)}].slice(-3);
+  }catch(e){
+    box.textContent="";el("p",e instanceof TypeError?"Can’t reach the server. Check that it’s still running.":e.message,box);
+    btn(box,"retry","Try again").onclick=()=>ask(question,box);
+  }
+  lock(false);box.scrollIntoView({block:"nearest"});$("#q").focus();
+}
+$("#reset").onclick=()=>{past=[];$("#out").textContent="";$("#recent").textContent="";$("#q").value="";$("#empty").hidden=false;scrollTo(0,0)};
+$("form").onsubmit=e=>{e.preventDefault();ask($("#q").value.trim())};
+document.querySelectorAll(".cards button").forEach(b=>b.onclick=()=>ask(b.dataset.q));
+</script></body></html>
